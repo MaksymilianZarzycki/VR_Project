@@ -10,6 +10,8 @@ public class BowlingGame : MonoBehaviour
     [SerializeField] private float minimumFallAngle = 45f;
     [SerializeField] private bool showScoreOnScreen = true;
 
+    [SerializeField] private TMPro.TextMeshProUGUI text;
+
     private struct PinStart
     {
         public Vector3 position;
@@ -228,7 +230,8 @@ public class BowlingGame : MonoBehaviour
     private void OnGUI()
     {
         if (!showScoreOnScreen) return;
-        GUI.Box(new Rect(12, 12, 290, 345), "SCORE");
-        GUI.Label(new Rect(24, 35, 270, 320), ScoreText());
+        //GUI.Box(new Rect(12, 12, 290, 345), "SCORE");
+        //GUI.Label(new Rect(24, 35, 270, 320), ScoreText());
+        text.text =  ScoreText();
     }
 }

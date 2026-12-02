@@ -66,5 +66,5 @@
     "explorer.fileNesting.patterns": {
         "*.sln": "*.csproj"
     },
-    "dotnet.defaultSolution": "VR_Projekt.sln"
+    "dotnet.defaultSolution": "VR_Project.sln"
 }
