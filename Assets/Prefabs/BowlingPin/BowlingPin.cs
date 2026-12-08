@@ -4,22 +4,34 @@ public class BowlingPin : MonoBehaviour
 {
     [SerializeField] public Material fallMat;
     public Material defaultMat;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private Vector3 initialUp;
+    private float minimumFallAngle = 45f;
+    private MeshRenderer meshRenderer;
+
+    void Awake()
     {
-        defaultMat = GetComponent<MeshRenderer>().material;
+        initialUp = transform.up;
+        meshRenderer = GetComponent<MeshRenderer>();
+        defaultMat = meshRenderer.sharedMaterial;
+    }
+
+    public void SetFallAngle(float angle)
+    {
+        minimumFallAngle = angle;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(transform.rotation.eulerAngles.x > 45 || transform.rotation.eulerAngles.z > 45)
+        if (Vector3.Angle(transform.up, initialUp) >= minimumFallAngle)
         {
-            GetComponent<MeshRenderer>().material = fallMat;
+            if (meshRenderer.sharedMaterial != fallMat)
+                meshRenderer.sharedMaterial = fallMat;
         }
         else
         {
-            GetComponent<MeshRenderer>().material = defaultMat;
+            if (meshRenderer.sharedMaterial != defaultMat)
+                meshRenderer.sharedMaterial = defaultMat;
         }
     }
 }
